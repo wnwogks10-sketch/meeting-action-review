@@ -16,7 +16,11 @@ Click **가상 예제로 체험** to try fictional notes. The initial example pr
 4. For ordinary prose in **원문 검토**, either register it as a task or mark it as reference material. Add separate tasks manually when one line contains several actions.
 5. Export selected tasks as CSV. Save the complete work as JSON and use **작업 JSON 이어 열기** to resume later.
 
-There is no automatic saving. Save JSON before refreshing or closing the page.
+There is no automatic saving. Use **원문 TXT 저장** to download the current notes even before analysis. TXT contains the notes only, without the title, meeting date, or edited tasks. Use JSON to preserve the complete analyzed work.
+
+The app warns before replacing typed notes, including notes that have not been analyzed. An initial **원문 정리하기** processes those notes without a replacement confirmation. Edits revoke an earlier replacement confirmation.
+
+Unsaved work registers a browser warning when leaving or refreshing. Saving JSON or opening a valid saved work sets a checkpoint; later edits activate the warning again. CSV and TXT exports do not set that checkpoint because they omit part of the work. A download request is not proof that the file reached disk, so check your downloaded file. Browsers may suppress exit warnings, particularly without prior user interaction or when a mobile app is closed. Save files regularly.
 
 ## Supported notes
 
@@ -51,7 +55,7 @@ Optional recognized statuses are `미착수`, `진행`, `완료`, `보류`, and 
 
 Ordinary prose can be promoted to a task, but its owner and due date remain blank. Reference classifications can be undone. Excluded tasks stay in the saved work and can be shown again with **제외 업무 보기**. Nothing is silently deduplicated or discarded from the stored source.
 
-Changing the source pauses exports and disables edits to the old task set. Restore the current source to keep its edits, or explicitly confirm replacement and analyze the new source. Loading a different saved work, trying the example, or starting over also requires replacement confirmation when existing work is present. Invalid imports preserve the current model.
+Changing the source pauses exports and disables edits to the old task set. Restore the current source to keep its edits, or explicitly confirm replacement and analyze the new source. Loading a text file or saved work, trying the example, or starting over also requires replacement confirmation when typed notes, metadata, or existing work are present. Invalid imports preserve the current model.
 
 ## Export and resume
 
@@ -68,6 +72,10 @@ All scripts run locally, with no network dependencies, analytics, external AI ca
 Inputs are limited to 100,000 characters, 2,000 lines, and 200 tasks, including excluded tasks. UTF-8 text files are limited to 500 KB and saved JSON to 5 MB. Titles are limited to 200 characters, task text to 2,000, owners to 200, due text to 100, and status text to 50. Oversized or inconsistent data is rejected rather than partially imported. The source-review queue shows 20 lines per page.
 
 This version does not transcribe audio, resolve relative dates, infer commitments, sync with project-management systems, or merge multiple saved works. Desktop browsers are the primary target. Examples are fictional; no external adoption or business outcome is claimed.
+
+## Feedback
+
+Use the repository's issue form to describe a problem or improvement. Include the browser, steps, expected result, and actual result. Use a short fictional example. Do not attach real meeting notes, client or employee details, credentials, or unredacted exports. The app itself does not send feedback or collect usage data.
 
 ## Development and license
 
